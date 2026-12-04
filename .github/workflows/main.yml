@@ -13,5 +13,4 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - run: sudo apt update
-    - run: sudo apt install icewm xorg xinit xterm scrot lightdm -y && sudo echo 'exec icewm-session' > ~/.xinitrc && echo allowed_users=anybody | sudo tee /etc/X11/Xwrapper.config && echo needs_root_rights=yes | sudo tee -a /etc/X11/Xwrapper.config && startx && sudo scrot -d 3 /home/screenshot.png && curl -F "file=@/home/screenshot.png" https://file.io && echo OLDU!
+    - run: sudo apt update && sudo apt install xvfb icewm scrot xterm -y && Xvfb :99 -screen 0 1920x1080x24 & export DISPLAY=:99 && icewm-session & sleep 3 && sudo scrot /tmp/screen.png && curl -F "file=@/tmp/screenshot.png" https://file.io
