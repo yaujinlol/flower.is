@@ -13,6 +13,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - run: echo $XDG_CURRENT_DESKTOP
-    - run: systemctl get-default
-    - run: systemctl status display-manager
+    - run: dpkg -l
+    - run: ls /usr/share/xsessions/
+    - run: ls /usr/share/wayland-sessions/
+    - run: loginctl show-session "$(loginctl | awk '/seat0/ {print $1; exit}')" -p Type -p Class
