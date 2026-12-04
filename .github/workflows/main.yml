@@ -13,4 +13,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - run: sudo apt update && sudo apt install xvfb openbox xterm scrot x11-utils -y && (Xvfb :99 -screen 0 1920x1080x24 -ac & ls) && export DISPLAY=:99 && sleep 2 && (openbox & ls) && (xterm & ls) && sleep 2 && sudo scrot /tmp/screen.png && curl -sS -L -F "file=@/tmp/screen.png" https://0x0.st
+    - run: sudo apt update && sudo apt install xvfb openbox scrot x11-utils -y && (Xvfb :99 -screen 0 1920x1080x24 -ac & ls) && export DISPLAY=:99 && sleep 2 && (openbox & ls) && sleep 2 && sudo scrot /tmp/screen.png
+    - name: Upload screenshot
+      uses: actions/upload-artifact@v4
+      with:
+          name: desktop-screenshot
+          path: /tmp/screen.png
+          retention-days: 1
