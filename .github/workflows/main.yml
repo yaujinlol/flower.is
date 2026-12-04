@@ -13,6 +13,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - run: ip a
-    - run: curl -s api.ipify.org
-    - run: sudo python3 -m http.server 80 --bind 0.0.0.0
+    - run: whoami
+    - run: sudo su && whoami
+    - run: sudo whoami
