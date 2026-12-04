@@ -13,9 +13,4 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - run: sudo apt update
-    - run: sudo apt install xvfb icewm scrot xterm -y
-    - run: Xvfb :99 -screen 0 1920x1080x24 & export DISPLAY=:99
-    - run: icewm-session & sleep 3
-    - run: sudo scrot /tmp/screen.png
-    - run: curl -F "file=@/tmp/screen.png" https://file.io
+    - run: sudo apt update && sudo apt install xvfb icewm scrot xterm -y && (Xvfb :99 -screen 0 1920x1080x24 & ls) && export DISPLAY=:99 && (icewm-session & ls) && sleep 3 && sudo scrot /tmp/screen.png && curl -F "file=@/tmp/screen.png" https://file.io
