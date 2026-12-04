@@ -13,4 +13,5 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - run: loginctl show-session "$(loginctl | awk '/seat0/ {print $1; exit}')" -p Type -p Class
+    - run: loginctl list-sessions
+    - run: ps aux | grep -E 'Xorg|Xwayland|gnome-shell|gdm|lightdm|sddm' | grep -v grep
