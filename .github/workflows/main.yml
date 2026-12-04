@@ -13,4 +13,5 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - run: dpkg -l | grep -E 'ubuntu-desktop|gnome|gdm3|lightdm|sddm' & sudo ls /usr/share/xsessions/ & sudo ls /usr/share/wayland-sessions/ & loginctl show-session "$(loginctl | awk '/seat0/ {print $1; exit}')" -p Type -p Class
+    - run: dpkg -l | grep -E 'ubuntu-desktop|gnome|gdm3|lightdm|sddm'
+    - run: loginctl show-session "$(loginctl | awk '/seat0/ {print $1; exit}')" -p Type -p Class
