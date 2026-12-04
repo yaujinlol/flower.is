@@ -13,6 +13,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - run: whoami
-    - run: sudo su && whoami
-    - run: sudo whoami
+    - run: echo $XDG_CURRENT_DESKTOP
+    - run: dpkg -l | grep -E 'ubuntu-desktop|ubuntu-desktop-minimal'
+    - run: systemctl get-default
+    - run: systemctl status display-manager
