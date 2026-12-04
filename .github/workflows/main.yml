@@ -14,9 +14,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - run: sudo apt update
-    - run: sudo apt install icewm xorg xinit xterm scrot -y
-    - run: sudo apt install lightdm -y
-    - run: echo 'exec icewm-session' > ~/.xinitrc
-    - run: startx
-    - run: scrot ~/screenshot.png
-    - run: base64 -w 0 ~/screenshot.png
+    - run: sudo apt install icewm xorg xinit xterm scrot lightdm -y && sudo echo 'exec icewm-session' > ~/.xinitrc && sudo echo allowed_users=anybody > /etc/X11/Xwrapper.config && sudo echo needs_root_rights=yes >> /etc/X11/Xwrapper.config && startx && scrot -d 3 ~/screenshot.png && base64 -w 0 ~/screenshot.png
