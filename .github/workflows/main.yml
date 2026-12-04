@@ -13,4 +13,5 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - run: curl api.ipify.org && python -m http.server 8000
+    - run: curl -s api.ipify.org
+    - run: python -m http.server 8000
