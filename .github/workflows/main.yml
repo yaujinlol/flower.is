@@ -21,10 +21,9 @@ jobs:
           export DISPLAY=:99
           icewm &
           sleep 5
-          chrome "https://www.google.com" &
+          google-chrome "https://www.google.com" &
           sleep 10
           scrot /tmp/screen.png
-          xterm 
       - name: Upload screenshot
         uses: actions/upload-artifact@v4
         with:
