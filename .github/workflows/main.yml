@@ -15,7 +15,7 @@ jobs:
     steps:
       - run: |
           sudo apt update
-          sudo apt-get install -y icewm icewm-themes icewm-common pcmanfm lxappearance xterm xvfb scrot
+          sudo apt-get install -y icewm icewm-common pcmanfm lxappearance xterm xvfb scrot
           Xvfb :99 -screen 0 1920x1080 -ac &
           export DISPLAY=:99
           icewm &
