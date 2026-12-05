@@ -20,9 +20,10 @@ jobs:
           export DISPLAY=:99
           icewm &
           sleep 5
-          firefox &
+          microsoft-edge &
           sleep 10
           scrot /tmp/screen.png
+          xterm 
       - name: Upload screenshot
         uses: actions/upload-artifact@v4
         with:
