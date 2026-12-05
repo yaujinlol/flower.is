@@ -19,4 +19,5 @@ jobs:
           sudo ufw disable
           sudo ufw allow 80/tcp
           sudo systemctl enable --now nginx
-          curl -4 127.0.0.1
+          curl -4 http://127.0.0.1
+          curl -4 http://$(curl -s https://api.ipify.org)
