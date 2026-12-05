@@ -13,14 +13,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - run: sudo apt update
-      - run: sudo apt-get install -y xvfb xfce4 xfce4-goodies xfce4-terminal firefox x11vnc novnc websockify xfonts-base dbus-x11
-      - run: Xvfb :99 -screen 0 1920x1080x24 -ac &
-      - run: export DISPLAY=:99
-      - run: dbus-run-session -- startxfce4 &
-      - run: x11vnc -display :99 -localhost -nopw -forever -shared -rfbport 5900 &
-      - run: websockify --web=/usr/share/novnc/ 6080 localhost:5900 &
-      - run: cd /tmp
-      - run: curl -sL https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 > cf
-      - run: chmod +x ./cf
-      - run: ./cf tunnel --url http://127.0.0.1:6080
+      - run: |
+          sudo apt update
+          sudo apt-get install -y xvfb xfce4 xfce4-goodies xfce4-terminal firefox x11vnc novnc websockify xfonts-base dbus-x11
+          Xvfb :99 -screen 0 1920x1080x24 -ac &
+          export DISPLAY=:99
+          dbus-run-session -- startxfce4 &
+          sleep 5
+          x11vnc -display :99 -localhost -nopw -forever -shared -rfbport 5900 &
+          websockify --web=/usr/share/novnc/ 6080 localhost:5900 &
+          cd /tmp
+          curl -sL https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 > cf
+          chmod +x ./cf
+          ./cf tunnel --url http://127.0.0.1:6080
