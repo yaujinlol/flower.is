@@ -15,18 +15,19 @@ jobs:
     steps:
       - run: |
           sudo apt update
-          sudo apt-get install -y icewm icewm-common pcmanfm lxappearance xvfb scrot
+          sudo apt-get install -y icewm icewm-common pcmanfm lxappearance xvfb scrot zip
           dbus-launch --sh-syntax &
           Xvfb :99 -screen 0 1920x1080x24 -ac &
           export DISPLAY=:99
           icewm &
           sleep 5
-          google-chrome "https://www.google.com" &
-          sleep 10
-          scrot /tmp/screen.png
+          google-chrome --no-first-run --disable-features=ChromeWhatsNewUI "https://www.youtube.com/watch?v=p0O8hM9Lw9M" &
+          mkdir /tmp/ss
+          for i in {1..50}; do scrot /tmp/ss/$(date +%Y%m%d_%H%M%S_%3N).png; sleep 1; done
+          zip -r /tmp/ss.zip /tmp/ss
       - name: Upload screenshot
         uses: actions/upload-artifact@v4
         with:
           name: screenshot
-          path: /tmp/screen.png
+          path: /tmp/ss.zip
           retention-days: 1
