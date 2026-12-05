@@ -15,9 +15,12 @@ jobs:
     steps:
       - run: |
           choco install rustdesk -y
+          choco install nginx
           cd "C:\Program Files\RustDesk"
           ./rustdesk --install-service
           Start-Service RustDesk
           ./rustdesk --get-id
           ./rustdesk --password "denememerhaba"
+          Start-Service nginx
+          curl -s api.ipify.org
           Wait-Event
