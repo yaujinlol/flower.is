@@ -16,31 +16,16 @@ jobs:
       - name: Start virtual desktop and test xterm
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb openbox xterm scrot xfonts-base x11-utils
-
-          Xvfb :99 -screen 0 1920x1080x24 -ac > /tmp/xvfb.log 2>&1 &
+          sudo apt-get install -y xvfb openbox firefox scrot xfonts-base x11-utils
+          Xvfb :99 -screen 0 1920x1080x24 -ac &
           export DISPLAY=:99
-
           sleep 2
           xdpyinfo -display :99
-
-          openbox > /tmp/openbox.log 2>&1 &
+          openbox &
           sleep 2
-
-          xterm -geometry 100x30+100+100 \
-            -fa Monospace -fs 16 \
-            -bg white -fg black \
-            -e 'bash -c "echo XTERM CALISIYOR; echo; echo DISPLAY=$DISPLAY; sleep 300"' &
-
+          firefox &
           sleep 5
           scrot /tmp/screen.png
-
-          echo "=== Xvfb log ==="
-          cat /tmp/xvfb.log
-
-          echo "=== Openbox log ==="
-          cat /tmp/openbox.log
-
       - name: Upload screenshot
         uses: actions/upload-artifact@v4
         with:
