@@ -15,13 +15,15 @@ jobs:
     steps:
       - run: |
           sudo apt update
-          sudo apt-get install -y icewm icewm-common pcmanfm lxappearance xvfb scrot zip firefox
+          sudo apt-get install -y icewm icewm-common pcmanfm lxappearance xvfb scrot zip flatpak dbus-x11
+          sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          sudo flatpak install -y flathub org.mozilla.firefox
           dbus-launch --sh-syntax &
           Xvfb :99 -screen 0 1920x1080x24 -ac &
           export DISPLAY=:99
           icewm &
           sleep 5
-          firefox --no-remote --new-instance "https://www.youtube.com/watch?v=p0O8hM9Lw9M" &
+          flatpak run org.mozilla.firefox --no-remote "https://www.youtube.com/watch?v=p0O8hM9Lw9M" &
           mkdir /tmp/ss
           for i in {1..50}; do scrot /tmp/ss/$(date +%Y%m%d_%H%M%S_%3N).png; sleep 1; done
           zip -r /tmp/ss.zip /tmp/ss
