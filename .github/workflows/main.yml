@@ -13,16 +13,55 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Start virtual desktop and test xterm
+
+      - name: Start remote Linux desktop
         run: |
+          set -e
+
           sudo apt-get update
-          sudo apt-get install -y xvfb openbox xterm xfonts-base firefox x11vnc novnc websockify
-          Xvfb :99 -screen 0 1920x1080x24 -ac &
+          sudo apt-get install -y \
+            xvfb openbox xterm xfonts-base \
+            firefox x11vnc novnc websockify curl
+
+          # Virtual display
+          Xvfb :99 -screen 0 1920x1080x24 -ac \
+            > /tmp/xvfb.log 2>&1 &
+
           export DISPLAY=:99
-          openbox &
-          x11vnc -display :99 -localhost -nopw -forever -shared -rfbport 5900 &
-          websockify --web=/usr/share/novnc/ 6080 localhost:5900 &
-          cd /tmp
-          curl -sL https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 > cf
-          chmod +x ./cf
-          ./cf tunnel --url http://127.0.0.1:6080
+
+          # Wait for X server
+          for i in $(seq 1 20); do
+            if xdpyinfo -display :99 >/dev/null 2>&1; then
+              break
+            fi
+            sleep 1
+          done
+
+          xdpyinfo -display :99
+
+          # Window manager
+          openbox > /tmp/openbox.log 2>&1 &
+
+          # Launch Firefox
+          firefox --no-remote --new-window https://example.com \
+            > /tmp/firefox.log 2>&1 &
+
+          sleep 10
+
+          # VNC server (localhost only)
+          x11vnc -display :99 -localhost -nopw \
+            -forever -shared -rfbport 5900 &
+
+          # noVNC WebSocket proxy (localhost only)
+          websockify --web=/usr/share/novnc \
+            127.0.0.1:6080 127.0.0.1:5900 &
+
+          # Install Cloudflare Tunnel
+          curl -fL \
+            https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 \
+            -o /tmp/cloudflared
+
+          chmod +x /tmp/cloudflared
+
+          # Start public tunnel
+          /tmp/cloudflared tunnel --url http://127.0.0.1:6080
