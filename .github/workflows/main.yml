@@ -14,12 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          curl -4 -s api.ipify.org
+          curl -4 -s ifconfig.me
           sudo apt install nginx -y
           sudo ufw status
           sudo ufw disable
           sudo ufw status
           sudo ufw allow 80/tcp
           sudo systemctl enable --now nginx
-          curl -4 -s api.ipify.org
-          curl -4 -s ifconfig.me
           sleep infinity
