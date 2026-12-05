@@ -14,10 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: sudo apt update
-      - run: sudo apt-get install -y xvfb openbox xterm xfonts-base x11vnc novnc websockify
+      - run: sudo apt-get install -y xvfb openbox xterm xfonts-base x11vnc novnc websockify tint2 pcmanfm lxterminal
       - run: Xvfb :99 -screen 0 1920x1080x24 -ac &
       - run: export DISPLAY=:99
       - run: openbox &
+      - run: pcmanfm --desktop &
+      - run: tint2 &
       - run: x11vnc -display :99 -localhost -nopw -forever -shared -rfbport 5900 &
       - run: websockify --web=/usr/share/novnc/ 6080 localhost:5900 &
       - run: cd /tmp
