@@ -21,6 +21,5 @@ jobs:
           Start-Service RustDesk
           ./rustdesk --get-id
           ./rustdesk --password "denememerhaba"
-          Start-Service nginx
           curl -s api.ipify.org
           Wait-Event
