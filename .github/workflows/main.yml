@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: sudo apt update
-      - run: sudo apt-get install -y xvfb openbox xterm xfonts-base firefox x11vnc novnc websockify
+      - run: sudo apt-get install -y xvfb openbox xterm xfonts-base x11vnc novnc websockify
       - run: Xvfb :99 -screen 0 1920x1080x24 -ac &
       - run: export DISPLAY=:99
       - run: openbox &
@@ -22,4 +22,5 @@ jobs:
       - run: websockify --web=/usr/share/novnc/ 6080 localhost:5900 &
       - run: cd /tmp
       - run: curl -sL https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 > cf
+      - run: chmod +x ./cf
       - run: ./cf tunnel --url http://127.0.0.1:6080
