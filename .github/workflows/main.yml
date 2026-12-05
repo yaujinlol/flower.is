@@ -14,7 +14,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          sudo ss -tlnp | grep ':80'
           sudo apt install nginx -y
           sudo ufw status
           sudo ufw disable
