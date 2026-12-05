@@ -11,13 +11,10 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
-      - run: |
-          curl -4 -s api.ipify.org
-          sudo apt install nginx -y
-          sudo ufw disable
-          sudo ufw allow 80/tcp
-          sudo systemctl enable --now nginx
-          curl -4 http://127.0.0.1
-          curl -4 http://$(curl -s https://api.ipify.org)
+      - run: choco install rustdesk -y
+      - run: cd "C:\Program Files\RustDesk" && rustdesk --install-service
+      - run: powershell -Command "Start-Service RustDesk"
+      - run: cd "C:\Program Files\RustDesk" && rustdesk --get-id
+      - run: cd "C:\Program Files\RustDesk" && rustdesk --password "denememerhaba"
