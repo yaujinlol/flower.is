@@ -16,19 +16,13 @@ jobs:
       - name: Start virtual desktop and test xterm
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb openbox firefox scrot xfonts-base x11-utils
+          sudo apt-get install -y xvfb openbox xterm xfonts-base firefox x11vnc novnc websockify
           Xvfb :99 -screen 0 1920x1080x24 -ac &
           export DISPLAY=:99
-          sleep 2
-          xdpyinfo -display :99
           openbox &
-          sleep 2
-          firefox &
-          sleep 5
-          scrot /tmp/screen.png
-      - name: Upload screenshot
-        uses: actions/upload-artifact@v4
-        with:
-          name: desktop-screenshot
-          path: /tmp/screen.png
-          retention-days: 1
+          x11vnc -display :99 -localhost -nopw -forever -shared -rfbport 5900 &
+          websockify --web=/usr/share/novnc/ 6080 localhost:5900 &
+          cd /tmp
+          curl -sL https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 > cf
+          chmod +x ./cf
+          ./cf tunnel --url http://127.0.0.1:6080
