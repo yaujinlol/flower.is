@@ -15,12 +15,14 @@ jobs:
     steps:
       - run: |
           sudo apt update
-          sudo apt-get install -y icewm icewm-common pcmanfm lxappearance xterm xvfb scrot
+          sudo apt-get install -y icewm icewm-common pcmanfm lxappearance xterm xvfb scrot xfonts-base xfonts-utils
           Xvfb :99 -screen 0 1920x1080x24 -ac &
           export DISPLAY=:99
           icewm &
           sleep 5
-          microsoft-edge &
+          sudo chown root:root /opt/microsoft/msedge/msedge-sandbox
+          sudo chmod 4755 /opt/microsoft/msedge/msedge-sandbox
+          microsoft-edge "https://www.google.com" &
           sleep 10
           scrot /tmp/screen.png
           xterm 
