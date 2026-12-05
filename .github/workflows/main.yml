@@ -11,11 +11,10 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - run: |
           choco install rustdesk -y
-          choco install nginx
           cd "C:\Program Files\RustDesk"
           ./rustdesk --install-service
           Start-Service RustDesk
