@@ -13,8 +13,11 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - run: choco install rustdesk -y
-      - run: cd "C:\Program Files\RustDesk" && rustdesk --install-service
-      - run: powershell -Command "Start-Service RustDesk"
-      - run: cd "C:\Program Files\RustDesk" && rustdesk --get-id
-      - run: cd "C:\Program Files\RustDesk" && rustdesk --password "denememerhaba"
+      - run: |
+          choco install rustdesk -y
+          cd "C:\Program Files\RustDesk"
+          ./rustdesk --install-service
+          Start-Service RustDesk
+          ./rustdesk --get-id
+          ./rustdesk --password "denememerhaba"
+          Wait-Event
