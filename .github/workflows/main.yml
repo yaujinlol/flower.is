@@ -14,10 +14,54 @@ jobs:
     runs-on: windows-latest
     steps:
       - run: |
-          choco install rustdesk -y
-          cd "C:\Program Files\RustDesk"
-          ./rustdesk --install-service
-          Start-Service RustDesk
-          ./rustdesk --get-id
-          ./rustdesk --password "denememerhaba"
-          Wait-Event
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          
+          public class Display {
+              [DllImport("user32.dll")]
+              public static extern int ChangeDisplaySettings(
+                  ref DEVMODE devMode, int flags
+              );
+          
+              [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
+              public struct DEVMODE {
+                  [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
+                  public string dmDeviceName;
+                  public short dmSpecVersion, dmDriverVersion, dmSize, dmDriverExtra;
+                  public int dmFields;
+                  public int dmPositionX, dmPositionY, dmDisplayOrientation, dmDisplayFixedOutput;
+                  public short dmColor, dmDuplex, dmYResolution, dmTTOption, dmCollate;
+                  [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
+                  public string dmFormName;
+                  public short dmLogPixels;
+                  public int dmBitsPerPel, dmPelsWidth, dmPelsHeight, dmDisplayFlags, dmDisplayFrequency;
+                  public int dmICMMethod, dmICMIntent, dmMediaType, dmDitherType, dmReserved1, dmReserved2, dmPanningWidth, dmPanningHeight;
+              }
+          }
+          "@
+          $dm = New-Object Display+DEVMODE
+          $dm.dmSize = [System.Runtime.InteropServices.Marshal]::SizeOf($dm)
+          $dm.dmPelsWidth = 1920
+          $dm.dmPelsHeight = 1080
+          $dm.dmFields = 0x80000 -bor 0x100000
+          [Display]::ChangeDisplaySettings([ref]$dm, 0)
+      - run: |
+            Add-Type -AssemblyName System.Windows.Forms
+            Add-Type -AssemblyName System.Drawing
+            
+            $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bitmap = New-Object System.Drawing.Bitmap($bounds.Width, $bounds.Height)
+            $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+            
+            $graphics.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+            
+            $bitmap.Save("C:\Users\runneradmin\Desktop\0.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            
+            $graphics.Dispose()
+            $bitmap.Dispose()
+      - name: Upload a.png as Artifact
+      uses: actions/upload-artifact@v4
+      with:
+          name: a-png
+          path: C:\Users\runneradmin\Desktop\0.png
