@@ -10,5 +10,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Show network interfaces
+      - name: test
+        run: curl https://api.ipify.org
+        run: ip a
+        run: sudo ip link set eth0 down
+        run: sudo ip link set eth0 up
+        run: curl https://api.ipify.org
+        run: ip a
+        run: nmcli networking off
+        run: nmcli networking on
+        run: curl https://api.ipify.org
         run: ip a
