@@ -11,4 +11,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: test
-        run: sudo apt install fastfetch && fastfetch
+        run: sudo apt install fastfetch && fastfetch && sudo apt clean && sudo apt autoremove --purge && sudo apt autoclean && journalctl --disk-usage && sudo rm -rf /tmp/* && flatpak uninstall --unused && rm -rf ~/.cache/* && docker system prune -a && fastfetch
