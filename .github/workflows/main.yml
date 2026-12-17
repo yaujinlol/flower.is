@@ -11,4 +11,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: test
-        run: curl -s https://api.ipify.org && ip a && nmcli networking off && nmcli networking on && curl -s https://api.ipify.org && ip a
+        run: sudo apt install fastfetch && fastfetch
