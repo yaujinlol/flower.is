@@ -12,12 +12,21 @@ jobs:
     steps:
       - name: test
         run: curl https://api.ipify.org
+      - name: test
         run: ip a
+      - name: test
         run: sudo ip link set eth0 down
+      - name: test
         run: sudo ip link set eth0 up
+      - name: test
         run: curl https://api.ipify.org
+      - name: test
         run: ip a
+      - name: test
         run: nmcli networking off
+      - name: test
         run: nmcli networking on
+      - name: test
         run: curl https://api.ipify.org
+      - name: test
         run: ip a
