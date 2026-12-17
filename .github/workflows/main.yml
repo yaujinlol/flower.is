@@ -15,9 +15,9 @@ jobs:
       - name: test
         run: ip a
       - name: test
-        run: sudo ip link set eth0 down
+        run: sudo ip link set enp39s0 down
       - name: test
-        run: sudo ip link set eth0 up
+        run: sudo ip link set enp39s0 up
       - name: test
         run: curl https://api.ipify.org
       - name: test
